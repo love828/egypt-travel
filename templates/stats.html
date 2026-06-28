@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}浏览统计{% endblock %}
+
+{% block content %}
+<div class="stats-container">
+
+<div class="section">
+    <h2 class="section-title">📊 浏览统计面板</h2>
+    <p>这里可以看到谁看了哪些页面、看了多久。</p>
+</div>
+
+<!-- 总览卡片 -->
+<div class="stat-cards">
+    <div class="stat-card">
+        <span class="stat-number">{{ total_visits }}</span>
+        <span class="stat-label">总访问次数</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ "%.1f"|format(total_time_all / 60) }}</span>
+        <span class="stat-label">总浏览时间（分钟）</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ sessions|length }}</span>
+        <span class="stat-label">独立访客</span>
+    </div>
+</div>
+
+<!-- 按页面统计 -->
+<div class="section">
+    <h3 class="section-title">📄 各页面浏览情况</h3>
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>页面</th>
+                <th>访问次数</th>
+                <th>总时长（分钟）</th>
+                <th>平均时长（秒）</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stat in page_stats %}
+            <tr>
+                <td>
+                    {% if stat.page == 'index' %}🏠 首页
+                    {% elif stat.page == 'cairo' %}🏛️ 开罗
+                    {% elif stat.page == 'aswan' %}🌊 阿斯旺
+                    {% elif stat.page == 'luxor' %}🏺 卢克索
+                    {% elif stat.page == 'redsea' %}🏖️ 红海
+                    {% else %}{{ stat.page }}{% endif %}
+                </td>
+                <td>{{ stat.views }}</td>
+                <td>{{ "%.1f"|format(stat.total_time / 60) }}</td>
+                <td>{{ (stat.total_time / stat.views)|int if stat.views > 0 else 0 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- 每日趋势 -->
+<div class="section">
+    <h3 class="section-title">📈 最近7天趋势</h3>
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>日期</th>
+                <th>访问次数</th>
+                <th>浏览时长（分钟）</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for day in daily_stats %}
+            <tr>
+                <td>{{ day.day }}</td>
+                <td>{{ day.views }}</td>
+                <td>{{ "%.1f"|format(day.total_time / 60) if day.total_time else 0 }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" style="text-align:center;color:var(--text-light);">暂无数据</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- 访客详情 -->
+<div class="section">
+    <h3 class="section-title">👥 访客明细</h3>
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>访客ID</th>
+                <th>首次访问</th>
+                <th>看过几个页面</th>
+                <th>总时长（分钟）</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr>
+                <td title="{{ s.session_id }}" style="font-family:monospace;font-size:0.8rem;">{{ s.session_id[:8] }}...</td>
+                <td>{{ s.first_visit.strftime('%m/%d %H:%M') if s.first_visit else '-' }}</td>
+                <td>{{ s.page_count }}</td>
+                <td>{{ "%.1f"|format(s.total_time / 60) if s.total_time else 0 }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;color:var(--text-light);">暂无访问记录</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</div>
+{% endblock %}

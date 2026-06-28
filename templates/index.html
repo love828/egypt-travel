@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}首页 — 神秘埃及{% endblock %}
+
+{% block page_name %}index{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>🇪🇬 欢迎来到 <span class="gold-text">埃及</span></h1>
+    <p>和爸爸妈妈一起，探索这个拥有七千年文明的古老国度<br>
+    开罗 · 阿斯旺 · 卢克索 · 红海 — 跟着携程，安心出发</p>
+</div>
+
+<!-- 快速导航 -->
+<div class="city-grid">
+    <a href="{{ url_for('cairo') }}" class="city-card">
+        <div class="city-card-img" style="background: linear-gradient(135deg, #D4A84B, #8B6F47);">🏛️</div>
+        <div class="city-card-body">
+            <h3>开罗 Cairo</h3>
+            <p>金字塔、狮身人面像、埃及博物馆<br>千年古都，文明起点</p>
+        </div>
+    </a>
+    <a href="{{ url_for('aswan') }}" class="city-card">
+        <div class="city-card-img" style="background: linear-gradient(135deg, #2C7A6E, #5BA89A);">🌊</div>
+        <div class="city-card-body">
+            <h3>阿斯旺 Aswan</h3>
+            <p>阿布辛贝神庙、尼罗河帆船<br>最宁静的尼罗河畔城市</p>
+        </div>
+    </a>
+    <a href="{{ url_for('luxor') }}" class="city-card">
+        <div class="city-card-img" style="background: linear-gradient(135deg, #C4A97D, #8B6F47);">🏺</div>
+        <div class="city-card-body">
+            <h3>卢克索 Luxor</h3>
+            <p>帝王谷、卡纳克神庙、热气球<br>全球最大的露天博物馆</p>
+        </div>
+    </a>
+    <a href="{{ url_for('redsea') }}" class="city-card">
+        <div class="city-card-img" style="background: linear-gradient(135deg, #1A6B8A, #4A9BB5);">🏖️</div>
+        <div class="city-card-body">
+            <h3>红海 Red Sea</h3>
+            <p>潜水天堂、珊瑚礁、沙漠冲沙<br>世界顶级度假胜地</p>
+        </div>
+    </a>
+</div>
+
+<!-- 历史简介 -->
+<div class="section">
+    <h2 class="section-title">📜 埃及历史概览</h2>
+    <p>埃及，全称阿拉伯埃及共和国，地跨非洲和亚洲，是一个拥有超过7000年连续文明的古老国度。</p>
+    <p><strong>古埃及文明（约前3100年—前332年）</strong>是人类历史上最辉煌的文明之一。法老统治下的古埃及建造了举世闻名的金字塔、神庙和陵墓，发展了象形文字、历法、医学和数学。古埃及历史分为古王国、中王国和新王国三个主要时期，每个时期都留下了令人惊叹的文化遗产。</p>
+    <p><strong>托勒密王朝（前332年—前30年）</strong>：亚历山大大帝征服埃及后，希腊化时代开始。著名的克利奥帕特拉七世（埃及艳后）就是这个时期的最后一位法老。</p>
+    <p><strong>罗马与拜占庭时期（前30年—641年）</strong>：埃及成为罗马帝国的一个行省。</p>
+    <p><strong>伊斯兰时期（641年至今）</strong>：阿拉伯人带来伊斯兰教，埃及逐渐成为阿拉伯世界的重要中心。今天的埃及是阿拉伯国家联盟的创始国之一。</p>
+    <div class="tip-box">
+        💡 <strong>你知道吗？</strong> 埃及的金字塔是古代世界七大奇迹中唯一至今仍然存在的！
+    </div>
+</div>
+
+<!-- 地理 -->
+<div class="section">
+    <h2 class="section-title">🌍 地理与环境</h2>
+    <p>埃及位于非洲东北部，面积约100万平方公里，大部分国土属于干旱的沙漠气候。</p>
+    <ul>
+        <li><strong>尼罗河</strong> — 埃及的生命线，全长6650公里，是世界上最长的河流。古埃及文明就诞生在尼罗河两岸。你将乘坐尼罗河游轮，感受这条伟大河流的魅力。</li>
+        <li><strong>苏伊士运河</strong> — 连接地中海和红海的重要航道。</li>
+        <li><strong>地中海沿岸</strong> — 北部沿海地区气候温和。</li>
+        <li><strong>红海沿岸</strong> — 拥有世界顶级的珊瑚礁生态系。</li>
+        <li><strong>西部沙漠</strong> — 占国土面积的三分之二。</li>
+    </ul>
+    <div class="tip-box">
+        🌡️ <strong>气候提醒：</strong> 埃及属于热带沙漠气候，夏季炎热干燥，冬季温和。你们跟团出行，春秋季是最佳旅游季节，白天炎热但早晚凉爽，记得带外套。
+    </div>
+</div>
+
+<!-- 文化习俗 -->
+<div class="section">
+    <h2 class="section-title">🕌 文化与习俗</h2>
+    <p><strong>宗教</strong>：埃及约90%人口信奉伊斯兰教，约10%信奉基督教（科普特正教）。你会在开罗听到悠扬的宣礼声，这是伊斯兰文化的重要部分。</p>
+    <p><strong>语言</strong>：官方语言为阿拉伯语，英语在旅游区通用。学几句阿拉伯语会让当地人很开心：</p>
+    <ul>
+        <li>你好 — <strong>萨拉姆·阿莱库姆</strong>（السَّلَامُ عَلَيْكُمْ）</li>
+        <li>谢谢 — <strong>舒克兰</strong>（شُكْرًا）</li>
+        <li>不，谢谢 — <strong>啦·舒克兰</strong>（لَا شُكْرًا）— 拒绝推销时很有用</li>
+        <li>多少钱 — <strong>比卡姆</strong>（بِكَمْ）</li>
+        <li>再见 — <strong>马萨拉马</strong>（مَعَ السَّلَامَةِ）</li>
+    </ul>
+    <p><strong>小费文化</strong>：埃及是小费国家，餐厅、酒店、司机、导游甚至厕所管理员都可能期望小费。建议换一些5-10埃镑的零钱。跟团游导游一般会帮你处理好大部分。</p>
+    <p><strong>着装建议</strong>：埃及虽然是伊斯兰国家，但旅游区可以穿短袖。参观清真寺时女性需要用头巾盖住头发，男女都需穿过膝的下装。建议携带一条大围巾，既防晒、又可在清真寺使用。</p>
+    <p><strong>饮食文化</strong>：埃及美食包括库沙利（米饭+通心粉+扁豆的混合）、烤肉串、法拉费（炸鹰嘴豆饼）、埃耶蛋饼等。埃及人喜欢甜食，库纳法和巴斯博萨是经典甜品。</p>
+    <p><strong>购物与讨价还价</strong>：在汗·哈利利等市场购物时，讨价还价是常态。一般从标价的30-50%开始还价。不打算买就不要问价。</p>
+</div>
+
+<!-- 携带物品清单 -->
+<div class="section">
+    <h2 class="section-title">🎒 行前准备 — 物品清单</h2>
+    <p>跟携程团去埃及，以下物品建议带上：</p>
+    <div class="packing-grid">
+        <div class="packing-item"><input type="checkbox"> 护照（有效期6个月以上）</div>
+        <div class="packing-item"><input type="checkbox"> 落地签美元现金（25美元/人）</div>
+        <div class="packing-item"><input type="checkbox"> 防晒霜（SPF50+，非常重要！）</div>
+        <div class="packing-item"><input type="checkbox"> 太阳帽和太阳镜</div>
+        <div class="packing-item"><input type="checkbox"> 薄外套（早晚温差大+空调巴士）</div>
+        <div class="packing-item"><input type="checkbox"> 舒适步行鞋（神庙地面不平整）</div>
+        <div class="packing-item"><input type="checkbox"> 大围巾/披肩（防晒+清真寺用）</div>
+        <div class="packing-item"><input type="checkbox"> 转换插头（Type C/F，欧标）</div>
+        <div class="packing-item"><input type="checkbox"> 充电宝</div>
+        <div class="packing-item"><input type="checkbox"> 常用药品（肠胃药、感冒药）</div>
+        <div class="packing-item"><input type="checkbox"> 创可贴和消毒湿巾</div>
+        <div class="packing-item"><input type="checkbox"> 防蚊用品</div>
+        <div class="packing-item"><input type="checkbox"> 润唇膏+护手霜（沙漠干燥）</div>
+        <div class="packing-item"><input type="checkbox"> 湿纸巾（外出洗手不方便）</div>
+        <div class="packing-item"><input type="checkbox"> 少量人民币/美元（换埃镑用）</div>
+        <div class="packing-item"><input type="checkbox"> 中国零食（爸妈会想念家乡味道）</div>
+    </div>
+    <div class="tip-box" style="margin-top: 1rem;">
+        📱 <strong>通讯：</strong> 建议到埃及后买一张当地电话卡（Orange或Vodafone），机场就有售。
+        也可以提前在某宝买好埃及流量卡，到了直接插上用。
+    </div>
+</div>
+
+<!-- 精彩视频集锦 -->
+<div class="section">
+    <h2 class="section-title">🎬 埃及之旅精彩视频</h2>
+    <p>出发前看看这些视频，提前感受埃及的魅力吧！👇</p>
+    <div class="video-showcase">
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1rYkbYwEu6"
+                        allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card-body">
+                <h4>🇪🇬 八天七夜的埃及攻略</h4>
+                <p>经典"开罗-阿斯旺-卢克索-红海"路线全攻略</p>
+            </div>
+        </div>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://player.bilibili.com/player.html?bvid=BV1GKz6YzEQn"
+                        allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card-body">
+                <h4>🏛️ 开罗：仰望五千年金字塔</h4>
+                <p>走进埃及博物馆，感受古文明的震撼</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
