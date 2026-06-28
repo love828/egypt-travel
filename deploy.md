@@ -107,7 +107,7 @@ git push -u origin main
 ```
 
 ### 2. 在 Railway 部署
-- 打开 https://railway.app/login → 用 GitHub 登录
+- 打开 https://1 → 用 GitHub 登录
 - 点 **"New Project"** → **"Deploy from GitHub repo"**
 - 选择 `egypt-travel` 仓库
 - 等待 2-3 分钟自动部署完成

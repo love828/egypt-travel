@@ -49,7 +49,17 @@ class VisitRecord(db.Model):
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'egypt-travel-secret-2024')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///egypt_travel.db'
+
+# 确保 instance 目录存在（Railway 上目录可能不存在）
+instance_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'instance')
+os.makedirs(instance_path, exist_ok=True)
+
+# SQLite 数据库路径（生产环境使用绝对路径）
+db_path = os.environ.get(
+    'DATABASE_URL',
+    'sqlite:///' + os.path.join(instance_path, 'egypt_travel.db').replace('\\', '/')
+)
+app.config['SQLALCHEMY_DATABASE_URI'] = db_path
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
@@ -229,14 +239,22 @@ def stats():
 # Entry
 # ---------------------------------------------------------------------------
 
-if __name__ == '__main__':
+# Railway 启动时 gunicorn 会 import 这个模块，需要确保数据库已创建
+try:
     with app.app_context():
         db.create_all()
+        print('  ✅ 数据库初始化成功', flush=True)
+except Exception as e:
+    print(f'  ⚠️ 数据库初始化警告: {e}', flush=True)
+
+if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5001))
     debug = os.environ.get('FLASK_DEBUG', '0') == '1'
     print('=' * 50)
     print('  埃及旅游信息网站已启动！')
     print(f'  访问地址: http://127.0.0.1:{port}')
-    print('  统计面板: http://127.0.0.1:{}/stats'.format(port))
+    print(f'  统计面板: http://127.0.0.1:{port}/stats')
+    print(f'  数据库: {app.config["SQLALCHEMY_DATABASE_URI"]}')
+    print(f'  Python: {sys.version}')
     print('=' * 50)
     app.run(debug=debug, host='0.0.0.0', port=port)
